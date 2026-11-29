@@ -1,0 +1,329 @@
+\documentclass[final]{article}
+
+\usepackage{aps360}               % course style: ../aps360.sty, found via latexmkrc
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\captionsetup{font=small, skip=2pt}               % space between a figure/table and its caption
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}     % space between text and in-text floats
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}  % space between text and top/bottom floats
+\setlength{\floatsep}{3pt plus 1pt minus 1pt}      % space between two floats
+\renewcommand{\bottomfraction}{0.5}  % let a large figure sit at the bottom of a page
+\setcounter{totalnumber}{5}           % default allows only 3 floats per page
+\setcounter{bottomnumber}{2}
+\AtBeginDocument{\setcitestyle{numbers, square}}   % after aps360.sty's own natbib setup
+% new figures first; figures carried over unchanged come from the progress report
+\graphicspath{{figures/}{../progress_report/figures/}}
+
+% aps360.sty expects a conference-track option that the course template never sets
+\makeatletter
+\providecommand{\@trackname}{APS360 Project Final Report}
+% the style's 2 extra lines meant for page 1 land on page 2 here and hit the page number
+\patchcmd{\@notice}{\enlargethispage{2\baselineskip}}{}{}{\PackageError{main}{notice patch failed}{}}
+\makeatother
+
+\title{Floor Segmentation for AR-Style Indoor and Outdoor Navigation}
+
+\author{%
+  Lancelot Shih \\
+  1008759817, \texttt{lancelot.shih@mail.utoronto.ca} \\
+  Code: \texttt{https://github.com/LancelotShih/NavAR}
+}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.45in}
+
+% =====================================================================
+\section*{Introduction}
+
+As Augmented Reality (AR) systems become increasingly more mainstream, the goal of this project
+is to capture a pathway over a live camera view as an intuitive way to navigate the world. Such an
+overlay first needs to know \emph{where the floor is}. Thus, this project builds a network that takes
+a single RGB photo, indoors or outdoors, and outputs a per-pixel floor mask, then uses that mask to
+draw a walking arrow over video (Figure~\ref{fig:overview}).
+
+Deep learning suits the task because ``floor'' has no fixed appearance as carpet, tile, wood and
+concrete differ completely, and a grey wall can look almost identical to a grey floor. Telling them apart
+needs scene context, such as where the walls meet the ground, and what is standing on the floor, which
+a convolutional encoder--decoder learns from labelled examples while a simple colour rule cannot.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]},
+      box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt}]
+    \node (in) {\includegraphics[width=3.1cm]{overview_input.jpg}};
+    \node[box, fill=blue!6, right=0.3cm of in] (net) {U-Net\\{\tiny ResNet-34}\\{\tiny encoder}};
+    \node[right=0.3cm of net] (mask) {\includegraphics[width=3.1cm]{overview_mask.jpg}};
+    \node[box, fill=orange!10, right=0.3cm of mask] (plan) {ground\\plane +\\route};
+    \node[right=0.3cm of plan] (nav) {\includegraphics[width=3.1cm]{overview_nav.jpg}};
+    \draw[->, thick] (in) -- (net);   \draw[->, thick] (net) -- (mask);
+    \draw[->, thick] (mask) -- (plan); \draw[->, thick] (plan) -- (nav);
+    \node[below=0pt of in]   {video frame (any size)};
+    \node[below=0pt of mask] {floor where probability $>0.5$};
+    \node[below=0pt of nav]  {walking arrow (``straight'')};
+  \end{tikzpicture}
+  \caption{One video frame~\citep{nycwalk2026}: the U-Net marks walkable floor (green); a hand-coded
+  planner projects it onto the ground and draws the route's next step (blue; inset: bird's-eye view).}
+  \label{fig:overview}
+\end{figure}
+
+% =====================================================================
+\section*{Background \& Related Work}
+
+\textbf{AR and audio navigation.} Google Maps Live View~\citep{techcrunch2019liveview} draws AR
+walking arrows by matching the camera view to Street View imagery for a precise position, but does
+not check whether the ground ahead is walkable. Microsoft Soundscape~\citep{microsoft2018soundscape}
+guided blind pedestrians with 3D audio beacons from map data, without any camera.
+\textbf{Segmentation for walking aids.} \citet{yang2018terrain} ran one real-time segmentation
+network on a wearable camera to find traversable ground, sidewalks, stairs and water hazards for
+visually impaired users, built on the efficient ERFNet~\citep{romera2018erfnet}.
+\citet{hoiem2005geometric} earlier split single images into ground, vertical and sky with
+hand-made features.
+\textbf{Datasets and models.} Street datasets such as Cityscapes~\citep{cordts2016cityscapes} and
+Mapillary Vistas~\citep{neuhold2017mapillary} label sidewalks from a car's viewpoint (Vistas also
+labels crosswalk markings), while ADE20K~\citep{zhou2017ade20k} covers indoor and outdoor scenes,
+which suits a pedestrian. Encoder--decoders such as U-Net~\citep{ronneberger2015unet} and
+DeepLabv3+~\citep{chen2018deeplabv3plus} are the standard models for this kind of dense labelling.
+
+% =====================================================================
+\section*{Data Processing}
+
+\textbf{Source.} I used the ADE20K scene-parsing release~\citep{zhou2017ade20k} that included 20,210 training
+and 2,000 validation photos (indoor and outdoor) with per-pixel labels for 150 classes. Its test
+labels are not public, so the official validation set is my test set, and a random
+10\% of the training images (shuffled with a fixed random seed of 0) turns into my validation set for
+model selection.
+
+\textbf{Cleaning.} Each 150-class mask is merged into three values:
+\emph{floor} = floor, rug, sidewalk, path;
+\emph{ignore} = unlabelled and ambiguous ground (stairs, stairway, step, escalator, grass, earth, field, sand);
+\emph{not floor} = every other class, including road, because the target user is a pedestrian.
+Ignored pixels are excluded from loss and metrics. Images without floor are kept so the
+model learns to predict nothing. Masks are cached as PNGs and splits are fixed by ID lists
+(Table~\ref{tab:data}).
+
+\textbf{Formatting.} Images are resized to a shorter side of 256px (masks with nearest-neighbour)
+and normalised with ImageNet statistics. Training adds a random $256{\times}256$ crop, horizontal
+flip and mild colour jitter (brightness/contrast/saturation $\pm 0.2$, hue $\pm 0.02$). I did no
+vertical flip since floor is almost always at the bottom of the frame. Evaluation uses the whole
+image, padded to a multiple of 32 with ignored pixels.
+
+\textbf{My own photos.} For new data I took 68 phone photos ($4000{\times}3000$) in downtown
+Toronto on two days: 35 inside a shopping mall, 7 on streets at night and 26 on streets by day.
+I labelled them in LabelMe~\citep{wada2016labelme} with SAM~2~\citep{ravi2024sam2} click-to-segment,
+following the same three-value rules in a written labelling guide. Crosswalks are marked
+\emph{ignore}: ADE20K calls them road, but a pedestrian does walk on them. The same resizing as
+evaluation is applied. Floor covers 30\% of their pixels, against 8\% in ADE20K, because they are
+taken from a walker's viewpoint (Table~\ref{tab:data}).
+
+\begin{table}[h]
+  \centering\small
+  \caption{Cleaned data. ``No floor'': images with no floor pixel at all. Pixel shares are of all pixels.}
+  \label{tab:data}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Split & Images & No floor & Floor px & Not-floor px & Ignored px \\
+    \midrule
+    ADE20K train & 18,189 & 36.3\% & 8.4\% & 78.7\% & 13.0\% \\
+    ADE20K validation & 2,021 & 35.5\% & 8.2\% & 79.1\% & 12.6\% \\
+    ADE20K test (held out) & 2,000 & 35.4\% & 8.7\% & 78.6\% & 12.7\% \\
+    My photos (new data) & 68 & 0.0\% & 29.7\% & 69.1\% & 1.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+% =====================================================================
+\section*{Architecture}
+
+A U-Net~\citep{ronneberger2015unet} whose encoder is a
+ResNet-34~\citep{he2016resnet} pretrained on ImageNet~\citep{deng2009imagenet}, built with
+\texttt{segmentation\_models\_pytorch}~\citep{iakubovskii2019smp} (Figure~\ref{fig:unet}). Each decoder block
+upsamples $2\times$ and applies two $3\times3$ conv--BatchNorm--ReLU layers, with the first four blocks
+concatenating the same resolution encoder features (skip connections) first. A final $3{\times}3$ convolution
+gives one logit per pixel, and floor is predicted where its sigmoid exceeds 0.5. The network has 47 convolutional
+layers and 24.4\,M parameters (21.3\,M in the encoder).
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.5mm]},
+      blk/.style={draw, minimum width=1.3cm, minimum height=0.6cm, align=center, inner sep=1pt},
+      enc/.style={blk, fill=blue!10}, dec/.style={blk, fill=green!12}, io/.style={blk, fill=gray!10}]
+    \def\dx{1.75} \def\dy{1.15}
+    % top row: encoder (resolution halves left to right)
+    \node[io] (in) at (0, 0) {input\\$3, H$};
+    \foreach \l/\t/\c/\r in {1/stem/64/H{/}2, 2/layer1/64/H{/}4, 3/layer2/128/H{/}8, 4/layer3/256/H{/}16, 5/layer4/512/H{/}32}
+      \node[enc] (e\l) at ({\l*\dx}, 0) {\t\\$\c, \r$};
+    % bottom row: decoder (resolution doubles right to left), each block under the encoder stage it matches
+    \foreach \l/\c/\r in {4/256/H{/}16, 3/128/H{/}8, 2/64/H{/}4, 1/32/H{/}2, 0/16/H}
+      \node[dec] (d\l) at ({\l*\dx}, -\dy) {decoder\\$\c, \r$};
+    \node[io] (out) at ({-\dx-0.35}, -\dy) {logit\\$1, H$};
+    \draw[->] (in) -- (e1);
+    \foreach \a/\b in {1/2, 2/3, 3/4, 4/5} \draw[->] (e\a) -- (e\b);
+    \draw[->] (e5.south) |- (d4.east);
+    \foreach \a/\b in {4/3, 3/2, 2/1, 1/0} \draw[->] (d\a) -- (d\b);
+    \draw[->] (d0) -- node[above=-1pt, font=\tiny] {$3{\times}3$} (out);
+    \foreach \l in {1, 2, 3, 4} \draw[->, dashed, gray] (e\l) -- (d\l);
+    \node[gray, font=\tiny, anchor=east] at ({1*\dx-0.05}, {-0.5*\dy}) {skip (concatenate)};
+  \end{tikzpicture}
+  \caption{U-Net with a ResNet-34 encoder (blue) and five upsampling decoder blocks (green); each box
+  shows channels and resolution for an $H{\times}W$ input. Dashed arrows: skip connections.}
+  \label{fig:unet}
+\end{figure}
+
+\textbf{Training.} Loss = binary cross-entropy + soft Dice~\citep{milletari2016vnet}, both averaged
+over non-ignored pixels only (Dice is pooled over the batch, so floor-free images are handled).
+AdamW~\citep{loshchilov2019adamw} (weight decay $10^{-4}$), batch 16, 30 epochs, learning rate
+$10^{-4}$ decayed to zero with a per-step cosine schedule~\citep{loshchilov2017sgdr}, mixed precision
+(fp16)~\citep{micikevicius2018mixed}. The checkpoint with the best validation IoU (epoch 19) is kept.
+One run takes 48 minutes on an RTX~3070. A sweep over learning rate ($10^{-4}$ to $10^{-3}$) and
+batch size (16, 32) chose $10^{-4}$; $10^{-3}$ was too high for the pretrained encoder (validation
+IoU 0.648 against 0.735).
+
+% =====================================================================
+\section*{Baseline Model}
+
+The baseline is a hand-coded colour model with no learning. It assumes
+the pixels at the bottom 20\% of rows and middle 30\% of columns are always floor, computes that
+patch's mean colour $\mu$ in Lab space, and labels a pixel with colour $x$ as floor if its mean
+squared error $\mathrm{MSE}(x) = \frac{1}{3}\sum_{c \in \{L,a,b\}} (x_c-\mu_c)^2$ is below a
+threshold $\tau$. Its one parameter, $\tau$, was swept from 10 to 5{,}000 on the validation set:
+loosening it raises recall but lowers precision, and IoU peaks at $\tau = 200$.
+
+
+% =====================================================================
+\section*{Quantitative Results}
+
+As 36\% of ADE20K images contain no floor, per-image scores are often undefined, so the main
+metric is floor IoU with pixel counts pooled over a split, with precision (how much predicted floor
+is real) and recall (how much real floor is found). The share of floor-free images given ${>}1\%$
+floor measures the error that would send a walker into a road. Both models were run once on the
+held-out test set after all choices were fixed (Table~\ref{tab:results}).
+
+\begin{table}[h]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Test results (pooled pixels). Img.\ IoU: mean over images with ${\geq}5\%$ floor. False floor:
+  floor-free images marked ${>}1\%$ floor.}
+  \label{tab:results}
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    Data & Method & IoU & Prec. & Rec. & Img.\ IoU & Sidewalk rec. & False floor \\
+    \midrule
+    ADE20K test (2,000) & Colour baseline & 0.154 & 0.188 & 0.459 & 0.245 & 53.3\% & 99.7\% \\
+                        & \textbf{U-Net}  & \textbf{0.737} & \textbf{0.879} & \textbf{0.821} & \textbf{0.768} & \textbf{73.7\%} & \textbf{23.2\%} \\
+    My photos (68)      & Colour baseline & 0.392 & 0.549 & 0.577 & 0.391 & -- & -- \\
+                        & \textbf{U-Net}  & \textbf{0.732} & \textbf{0.877} & \textbf{0.816} & \textbf{0.706} & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The U-Net reaches a test IoU of 0.737, 4.8 times the baseline and equal to its validation IoU
+(0.735), so checkpoint selection did not overfit. It recovers 84\% of indoor floor and 88\% of rugs
+but only 74\% of sidewalks and 50\% of paths. Road causes 36\% of its false floor, though only 9\%
+of road pixels are marked floor. The baseline, which always assumes the bottom of the frame is
+floor, marks floor in almost every floor-free image. The U-Net runs at about 100 frames per second
+end to end on 480p video (decode, model, drawing), over three times a phone camera's 30.
+
+% =====================================================================
+\section*{Qualitative Results}
+
+Figure~\ref{fig:qualitative} shows my photos picked by rule rather than by hand: the photos at the
+90th, 50th and 10th percentile of U-Net IoU, and the worst one. The baseline spills onto same-coloured
+walls, ceilings and road. The U-Net follows floor edges closely indoors, even the dark curved
+stripes in the first photo. It fails on daytime streets where grey sidewalk meets grey road at a low
+curb, and there it marks almost nothing rather than guessing, matching its high precision.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{self_qualitative.pdf}
+  \caption{My photos at the 90th/50th/10th percentile of U-Net IoU and the worst. Top: label
+  (green floor, red ignored crosswalk); middle: baseline; bottom: U-Net, with per-image IoU.}
+  \label{fig:qualitative}
+\end{figure}
+
+% =====================================================================
+\section*{Evaluation on New Data}
+
+The 68 photos in Table~\ref{tab:data} differ from ADE20K in city, camera, season and viewpoint.
+They were taken and labelled after training finished, never used for
+training, and no model, threshold or checkpoint choice was changed after seeing them. The U-Net
+scores 0.732 IoU on them, almost exactly its ADE20K test score, and beats the baseline on 58 of 68
+photos (median per-image IoU 0.85; 95\% confidence interval of the mean 0.63--0.77). By setting, mean
+per-image IoU is 0.83 indoors (baseline 0.40), 0.75 on streets at night (0.43) and 0.53 on streets
+by day (0.36); all 10 photos under 0.3 IoU are outdoor streets, 9 of them by day.
+
+I also ran it on two 60\,s clips of a public New York walking video~\citep{nycwalk2026}, with
+hand-written timed instructions (straight, cross, turn right) standing in for a maps service. A
+hand-coded planner projects the mask onto a flat ground plane (horizon from line
+segments~\citep{vongioi2010lsd}, camera height 1.4\,m), picks the most walkable heading near
+straight ahead, and draws a short arrow that lengthens only to lead back to a sidewalk (Figure~\ref{fig:nav}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{nav_frames.pdf}
+  \caption{Navigation demo~\citep{nycwalk2026}: (a) short straight arrow in a crowd; (b) after crossing and
+  turning right, it leads to the far sidewalk; (c) near the curb, it merges onto the sidewalk.}
+  \label{fig:nav}
+\end{figure}
+
+% =====================================================================
+\section*{Discussion}
+
+\textbf{The model generalises.} Validation (0.735), test (0.737) and my own photos (0.732) agree
+closely, even though my photos come from a different city and camera and contain almost four times
+as much floor.
+
+\textbf{Outdoor ground is the weak point, and the reason is in the labels.} The U-Net is near its
+best indoors but drops to 0.53 on daytime streets, and finds only 74\% of ADE20K sidewalks and 50\%
+of paths. The surprise was that night streets (0.75) beat daytime ones: under street lights, sidewalk
+and road differ in brightness, while on an overcast Toronto day both are flat grey. Telling them
+apart then depends on curbs and context, and ADE20K's labels do not always agree with a pedestrian's
+view of the street: a crosswalk, for example, is labelled road. A dataset
+built for streets, such as Mapillary Vistas~\citep{neuhold2017mapillary}, would be the next step.
+
+\textbf{Precision over recall is the right failure.} When unsure, the U-Net predicts too little
+floor rather than too much (precision 0.88, recall 0.82). For a walking aid, missing a sidewalk is
+an inconvenience, while marking a road as floor is dangerous. Still, 23\% of floor-free test images
+get some false floor, mostly on road, so the output cannot be trusted alone.
+
+\textbf{A mask is not yet a route.} Raw per-frame masks flicker and have gaps where people walk, so
+an arrow traced from the mask in pixels jumped around. Reasoning on the ground plane in metres,
+smoothing over time and preferring straight ahead cut heading changes to under 0.4$^\circ$ per frame.
+Without a phone's motion sensors, though, the arrow is not locked to the world.
+
+\textbf{What I learned.} The hardest decisions were about data, not architecture: what counts as
+floor for a pedestrian, which pixels to ignore, and how to score images with none.
+
+% =====================================================================
+\section*{Ethical Considerations}
+
+\textbf{Safety and over-trust.} A navigation aid may be used by people with low vision, who cannot
+check its output. The model labels 9\% of road pixels as floor and misses grey sidewalks, so it must
+be an aid next to a cane, a guide dog or the user's own sight, never a replacement, and should say
+when it is unsure. \textbf{Who ``walkable'' is for.} Stairs are ignored in training, so the model cannot warn a
+wheelchair user about steps.
+\textbf{Bias.} I tested one city in late autumn; snow, rain, other countries and rural paths are
+untested. \textbf{Privacy.} A walking camera records bystanders; my photos are kept private and not released.
+
+% =====================================================================
+\clearpage   % references on a new page, after every figure
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
