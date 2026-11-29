@@ -1,0 +1,6 @@
+# time   instruction        (holds until the next line)
+0:00     straight
+0:12     right
+0:15     straight
+0:32     cross
+0:38     right 
