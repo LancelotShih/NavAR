@@ -85,7 +85,7 @@ def nav_frames(nav: Path, moments: list[tuple[float, str]]) -> None:
     fig, axes = plt.subplots(1, len(moments), figsize=(6.9, 1.45))
     for ax, (t, text) in zip(axes, moments):
         ax.imshow(cv2.cvtColor(read_frame(nav, t), cv2.COLOR_BGR2RGB), aspect="auto")
-        ax.set_title(f"({'abc'[moments.index((t, text))]}) {int(t) // 60}:{int(t) % 60:02d}  {text}", fontsize=7)
+        ax.set_title(f"({'abc'[moments.index((t, text))]}) {int(t)} s, {text}", fontsize=7)
         ax.axis("off")
     fig.tight_layout(pad=0.1, w_pad=0.3)
     fig.savefig(FIG / "nav_frames.pdf", bbox_inches="tight", dpi=200)
