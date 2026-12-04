@@ -1,0 +1,73 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{nycwalk2026}
+\citation{nycwalk2026}
+\citation{techcrunch2019liveview}
+\citation{microsoft2018soundscape}
+\citation{hoiem2005geometric}
+\citation{yang2018terrain}
+\citation{romera2018erfnet}
+\citation{cordts2016cityscapes}
+\citation{neuhold2017mapillary}
+\citation{zhou2017ade20k}
+\citation{ronneberger2015unet}
+\citation{chen2018deeplabv3plus}
+\citation{zhou2017ade20k}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces One video frame~\citep  {nycwalk2026}. The U-Net marks walkable floor (green), and a hand-coded planner projects it onto the ground and draws the route's next step (blue, with a bird's-eye inset).}}{1}{figure.caption.3}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:overview}{{1}{1}{One video frame~\citep {nycwalk2026}. The U-Net marks walkable floor (green), and a hand-coded planner projects it onto the ground and draws the route's next step (blue, with a bird's-eye inset)}{figure.caption.3}{}}
+\citation{wada2016labelme}
+\citation{ravi2024sam2}
+\citation{ronneberger2015unet}
+\citation{he2016resnet}
+\citation{deng2009imagenet}
+\citation{iakubovskii2019smp}
+\citation{milletari2016vnet}
+\citation{loshchilov2019adamw}
+\citation{loshchilov2017sgdr}
+\citation{micikevicius2018mixed}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Share of all pixels in each split by class, after label cleaning.}}{2}{table.caption.6}\protected@file@percent }
+\newlabel{tab:data}{{1}{2}{Share of all pixels in each split by class, after label cleaning}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces ADE20K training photos and their cleaned masks. The rug merges into floor, and grass is ignored.}}{2}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:data}{{2}{2}{ADE20K training photos and their cleaned masks. The rug merges into floor, and grass is ignored}{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Boxes give channels and resolution for an $H{\times }W$ input. Blue boxes each halve the resolution, and green boxes double it. Dashed arrows are skip connections, restoring detail lost on the way down. Top right, each cell of layer4's output grid (one in orange) becomes a single 512-channel feature. Bottom, the final prediction resampled to each decoder block's resolution, zoomed on the curb (not the blocks' own features).}}{2}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:unet}{{3}{2}{Boxes give channels and resolution for an $H{\times }W$ input. Blue boxes each halve the resolution, and green boxes double it. Dashed arrows are skip connections, restoring detail lost on the way down. Top right, each cell of layer4's output grid (one in orange) becomes a single 512-channel feature. Bottom, the final prediction resampled to each decoder block's resolution, zoomed on the curb (not the blocks' own features)}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The colour baseline on a typical validation photo (IoU 0.42, the median over photos whose seed patch is floor and that are ${\geq }20\%$ floor). (a) Seed patch of the bottom 20\% of rows and middle 30\% of columns. (b) Each pixel's colour distance from the patch's mean, log scale, with $\tau = 200$ outlined in green. (c) Predicted floor, where anything floor-coloured passes, such as the cream wall. (d) Ground truth, with ignored pixels in red.}}{3}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:baseline}{{4}{3}{The colour baseline on a typical validation photo (IoU 0.42, the median over photos whose seed patch is floor and that are ${\geq }20\%$ floor). (a) Seed patch of the bottom 20\% of rows and middle 30\% of columns. (b) Each pixel's colour distance from the patch's mean, log scale, with $\tau = 200$ outlined in green. (c) Predicted floor, where anything floor-coloured passes, such as the cream wall. (d) Ground truth, with ignored pixels in red}{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Floor segmentation results on the held-out test data.}}{3}{table.caption.13}\protected@file@percent }
+\newlabel{tab:results}{{2}{3}{Floor segmentation results on the held-out test data}{table.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces My photos at the 90th/50th/10th percentile of U-Net IoU and the worst, picked by rule to show typical and failure cases (two malls, two daytime streets). Rows show the label (green floor, red ignored), the baseline and the U-Net, with per-image IoU.}}{3}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:qualitative}{{5}{3}{My photos at the 90th/50th/10th percentile of U-Net IoU and the worst, picked by rule to show typical and failure cases (two malls, two daytime streets). Rows show the label (green floor, red ignored), the baseline and the U-Net, with per-image IoU}{figure.caption.15}{}}
+\citation{nycwalk2026}
+\citation{vongioi2010lsd}
+\citation{nycwalk2026}
+\citation{nycwalk2026}
+\citation{neuhold2017mapillary}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Navigation demo~\citep  {nycwalk2026}. (a) A short straight arrow in a crowd. (b) After crossing and turning right, it leads to the far sidewalk. (c) Near the curb, it merges onto the sidewalk.}}{4}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:nav}{{6}{4}{Navigation demo~\citep {nycwalk2026}. (a) A short straight arrow in a crowd. (b) After crossing and turning right, it leads to the far sidewalk. (c) Near the curb, it merges onto the sidewalk}{figure.caption.17}{}}
+\bibstyle{unsrtnat}
+\bibdata{references}
+\bibcite{nycwalk2026}{{1}{2026}{{The NYC Walking Show}}{{}}}
+\bibcite{techcrunch2019liveview}{{2}{2019}{{TechCrunch}}{{}}}
+\bibcite{microsoft2018soundscape}{{3}{2018}{{Microsoft Research}}{{}}}
+\bibcite{hoiem2005geometric}{{4}{2005}{{Hoiem et~al.}}{{Hoiem, Efros, and Hebert}}}
+\bibcite{yang2018terrain}{{5}{2018}{{Yang et~al.}}{{Yang, Wang, Bergasa, Romera, Hu, Sun, Sun, Cheng, Chen, and L{\'o}pez}}}
+\bibcite{romera2018erfnet}{{6}{2018}{{Romera et~al.}}{{Romera, {\'A}lvarez, Bergasa, and Arroyo}}}
+\bibcite{cordts2016cityscapes}{{7}{2016}{{Cordts et~al.}}{{Cordts, Omran, Ramos, Rehfeld, Enzweiler, Benenson, Franke, Roth, and Schiele}}}
+\bibcite{neuhold2017mapillary}{{8}{2017}{{Neuhold et~al.}}{{Neuhold, Ollmann, Rota~Bul{\`o}, and Kontschieder}}}
+\bibcite{zhou2017ade20k}{{9}{2017}{{Zhou et~al.}}{{Zhou, Zhao, Puig, Fidler, Barriuso, and Torralba}}}
+\bibcite{ronneberger2015unet}{{10}{2015}{{Ronneberger et~al.}}{{Ronneberger, Fischer, and Brox}}}
+\bibcite{chen2018deeplabv3plus}{{11}{2018}{{Chen et~al.}}{{Chen, Zhu, Papandreou, Schroff, and Adam}}}
+\bibcite{wada2016labelme}{{12}{2016}{{Wada}}{{}}}
+\bibcite{ravi2024sam2}{{13}{2024}{{Ravi et~al.}}{{Ravi, Gabeur, Hu, Hu, Ryali, Ma, Khedr, R{\"a}dle, Rolland, Gustafson, et~al.}}}
+\bibcite{he2016resnet}{{14}{2016}{{He et~al.}}{{He, Zhang, Ren, and Sun}}}
+\bibcite{deng2009imagenet}{{15}{2009}{{Deng et~al.}}{{Deng, Dong, Socher, Li, Li, and Fei-Fei}}}
+\bibcite{iakubovskii2019smp}{{16}{2019}{{Iakubovskii}}{{}}}
+\bibcite{milletari2016vnet}{{17}{2016}{{Milletari et~al.}}{{Milletari, Navab, and Ahmadi}}}
+\bibcite{loshchilov2019adamw}{{18}{2019}{{Loshchilov and Hutter}}{{}}}
+\bibcite{loshchilov2017sgdr}{{19}{2017}{{Loshchilov and Hutter}}{{}}}
+\bibcite{micikevicius2018mixed}{{20}{2018}{{Micikevicius et~al.}}{{Micikevicius, Narang, Alben, Diamos, Elsen, Garcia, Ginsburg, Houston, Kuchaiev, Venkatesh, and Wu}}}
+\bibcite{vongioi2010lsd}{{21}{2010}{{von Gioi et~al.}}{{von Gioi, Jakubowicz, Morel, and Randall}}}
+\gdef \@abspage@last{6}

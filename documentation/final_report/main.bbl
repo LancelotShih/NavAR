@@ -1,0 +1,115 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{The NYC Walking Show}(2026)]{nycwalk2026}
+{The NYC Walking Show}.
+\newblock {POV} {New York City} walking tour {4K}: 5th avenue.
+\newblock YouTube, \url{https://www.youtube.com/watch?v=nCDi_LN9zMo&t=572s}, July 2026.
+
+\bibitem[{TechCrunch}(2019)]{techcrunch2019liveview}
+{TechCrunch}.
+\newblock Google launches `{Live View}' {AR} walking directions for {Google Maps}.
+\newblock \url{https://techcrunch.com/2019/08/08/google-launches-live-view-ar-walking-directions-for-google-maps/}, August 2019.
+
+\bibitem[{Microsoft Research}(2018)]{microsoft2018soundscape}
+{Microsoft Research}.
+\newblock {Microsoft Soundscape}.
+\newblock \url{https://www.microsoft.com/en-us/research/product/soundscape/}, 2018.
+\newblock Open-sourced 2023: \url{https://github.com/microsoft/soundscape}.
+
+\bibitem[Hoiem et~al.(2005)Hoiem, Efros, and Hebert]{hoiem2005geometric}
+Derek Hoiem, Alexei~A. Efros, and Martial Hebert.
+\newblock Geometric context from a single image.
+\newblock In \emph{Proc. IEEE International Conference on Computer Vision (ICCV)}, pages 654--661, 2005.
+
+\bibitem[Yang et~al.(2018)Yang, Wang, Bergasa, Romera, Hu, Sun, Sun, Cheng, Chen, and L{\'o}pez]{yang2018terrain}
+Kailun Yang, Kaiwei Wang, Luis~M. Bergasa, Eduardo Romera, Weijian Hu, Dongming Sun, Junwei Sun, Ruiqi Cheng, Tianxue Chen, and Elena L{\'o}pez.
+\newblock Unifying terrain awareness for the visually impaired through real-time semantic segmentation.
+\newblock \emph{Sensors}, 18\penalty0 (5):\penalty0 1506, 2018.
+\newblock \doi{10.3390/s18051506}.
+
+\bibitem[Romera et~al.(2018)Romera, {\'A}lvarez, Bergasa, and Arroyo]{romera2018erfnet}
+Eduardo Romera, Jos{\'e}~M. {\'A}lvarez, Luis~M. Bergasa, and Roberto Arroyo.
+\newblock {ERFNet}: Efficient residual factorized {ConvNet} for real-time semantic segmentation.
+\newblock \emph{IEEE Transactions on Intelligent Transportation Systems}, 19\penalty0 (1):\penalty0 263--272, 2018.
+
+\bibitem[Cordts et~al.(2016)Cordts, Omran, Ramos, Rehfeld, Enzweiler, Benenson, Franke, Roth, and Schiele]{cordts2016cityscapes}
+Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele.
+\newblock The {Cityscapes} dataset for semantic urban scene understanding.
+\newblock In \emph{Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 3213--3223, 2016.
+
+\bibitem[Neuhold et~al.(2017)Neuhold, Ollmann, Rota~Bul{\`o}, and Kontschieder]{neuhold2017mapillary}
+Gerhard Neuhold, Tobias Ollmann, Samuel Rota~Bul{\`o}, and Peter Kontschieder.
+\newblock The {Mapillary Vistas} dataset for semantic understanding of street scenes.
+\newblock In \emph{Proc. IEEE International Conference on Computer Vision (ICCV)}, pages 4990--4999, 2017.
+
+\bibitem[Zhou et~al.(2017)Zhou, Zhao, Puig, Fidler, Barriuso, and Torralba]{zhou2017ade20k}
+Bolei Zhou, Hang Zhao, Xavier Puig, Sanja Fidler, Adela Barriuso, and Antonio Torralba.
+\newblock Scene parsing through {ADE20K} dataset.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 633--641, 2017.
+
+\bibitem[Ronneberger et~al.(2015)Ronneberger, Fischer, and Brox]{ronneberger2015unet}
+Olaf Ronneberger, Philipp Fischer, and Thomas Brox.
+\newblock {U-Net}: Convolutional networks for biomedical image segmentation.
+\newblock In \emph{Medical Image Computing and Computer-Assisted Intervention (MICCAI)}, pages 234--241, 2015.
+
+\bibitem[Chen et~al.(2018)Chen, Zhu, Papandreou, Schroff, and Adam]{chen2018deeplabv3plus}
+Liang-Chieh Chen, Yukun Zhu, George Papandreou, Florian Schroff, and Hartwig Adam.
+\newblock Encoder-decoder with atrous separable convolution for semantic image segmentation.
+\newblock In \emph{Proc. European Conference on Computer Vision (ECCV)}, pages 801--818, 2018.
+
+\bibitem[Wada(2016)]{wada2016labelme}
+Kentaro Wada.
+\newblock {LabelMe}: Image polygonal annotation with {Python}.
+\newblock \url{https://github.com/wkentaro/labelme}, 2016.
+
+\bibitem[Ravi et~al.(2024)Ravi, Gabeur, Hu, Hu, Ryali, Ma, Khedr, R{\"a}dle, Rolland, Gustafson, et~al.]{ravi2024sam2}
+Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman R{\"a}dle, Chloe Rolland, Laura Gustafson, et~al.
+\newblock {SAM 2}: Segment anything in images and videos.
+\newblock \emph{arXiv preprint arXiv:2408.00714}, 2024.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 770--778, 2016.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and Fei-Fei]{deng2009imagenet}
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li~Fei-Fei.
+\newblock {ImageNet}: A large-scale hierarchical image database.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 248--255, 2009.
+
+\bibitem[Iakubovskii(2019)]{iakubovskii2019smp}
+Pavel Iakubovskii.
+\newblock Segmentation models pytorch.
+\newblock \url{https://github.com/qubvel/segmentation_models.pytorch}, 2019.
+
+\bibitem[Milletari et~al.(2016)Milletari, Navab, and Ahmadi]{milletari2016vnet}
+Fausto Milletari, Nassir Navab, and Seyed-Ahmad Ahmadi.
+\newblock {V-Net}: Fully convolutional neural networks for volumetric medical image segmentation.
+\newblock In \emph{International Conference on 3D Vision (3DV)}, pages 565--571, 2016.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2019.
+
+\bibitem[Loshchilov and Hutter(2017)]{loshchilov2017sgdr}
+Ilya Loshchilov and Frank Hutter.
+\newblock {SGDR}: Stochastic gradient descent with warm restarts.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2017.
+
+\bibitem[Micikevicius et~al.(2018)Micikevicius, Narang, Alben, Diamos, Elsen, Garcia, Ginsburg, Houston, Kuchaiev, Venkatesh, and Wu]{micikevicius2018mixed}
+Paulius Micikevicius, Sharan Narang, Jonah Alben, Gregory Diamos, Erich Elsen, David Garcia, Boris Ginsburg, Michael Houston, Oleksii Kuchaiev, Ganesh Venkatesh, and Hao Wu.
+\newblock Mixed precision training.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2018.
+
+\bibitem[von Gioi et~al.(2010)von Gioi, Jakubowicz, Morel, and Randall]{vongioi2010lsd}
+Rafael~Grompone von Gioi, J{\'e}r{\'e}mie Jakubowicz, Jean-Michel Morel, and Gregory Randall.
+\newblock {LSD}: A fast line segment detector with a false detection control.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 32\penalty0 (4):\penalty0 722--732, 2010.
+
+\end{thebibliography}

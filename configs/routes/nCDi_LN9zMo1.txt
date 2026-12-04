@@ -1,0 +1,4 @@
+# time   instruction        (holds until the next line)
+0:00     straight
+0:42     cross
+0:58     arrive
