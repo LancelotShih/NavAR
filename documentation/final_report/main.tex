@@ -52,11 +52,10 @@
 \section*{Introduction}
 
 As Augmented Reality (AR) becomes mainstream, this project aims to draw a walking route over a live
-camera view, which first requires knowing \emph{where the floor is}. I built a network that takes a
-single RGB photo, indoors or outdoors, outputs a per-pixel floor mask, and uses it to draw a walking
+camera view, which requires knowing \emph{where the floor is}. I built a network that takes a
+single RGB photo, indoors or outdoors, outputs a per-pixel floor mask, which a planner uses to draw a walking
 arrow over video (Figure~\ref{fig:overview}). Deep learning suits the task because floor has no
-fixed appearance (carpet, tile, wood and concrete all differ) and a grey wall can look like a grey floor. Telling them apart needs scene context, which an encoder--decoder learns from labelled
-examples and a colour rule cannot.
+fixed appearance (carpet, tile, wood and concrete differ) and a grey wall can look like a grey floor. Telling them apart needs scene context, which an encoder--decoder learns from examples and a colour rule cannot.
 
 \begin{figure}[h]
   \centering
@@ -89,12 +88,12 @@ with no camera at all. Finding the ground itself is a long-standing vision probl
 \citet{hoiem2005geometric} split single photos into ground, vertical and sky with hand-made features,
 and \citet{yang2018terrain} ran a real-time ERFNet~\citep{romera2018erfnet} on a wearable camera to
 find walkable ground and hazards for visually impaired users. It is the closest work to mine, but built
-for dedicated hardware rather than a phone. The training data then decides what ``floor'' means. Driving
+for dedicated hardware rather than a phone. The training data also decides what ``floor'' means. Driving
 datasets such as Cityscapes~\citep{cordts2016cityscapes} and Mapillary
 Vistas~\citep{neuhold2017mapillary} label sidewalks from a car's viewpoint and never indoors, while
 ADE20K~\citep{zhou2017ade20k} mixes indoor and outdoor scenes, so I build on it with a
 U-Net~\citep{ronneberger2015unet}, a standard encoder--decoder for dense labelling alongside
-DeepLabv3+~\citep{chen2018deeplabv3plus}. This project fills that gap with a phone-camera floor segmenter whose 
+DeepLabv3+~\citep{chen2018deeplabv3plus}. This project fills the gap with a phone-camera floor segmenter whose 
 mask decides where an AR route may go.
 
 % =====================================================================
@@ -111,7 +110,7 @@ is a pedestrian). Floor-free images are kept so the model learns to predict noth
 
 \textbf{Formatting.} Images are resized to a shorter side of 256\,px and ImageNet-normalised. Training adds a random $256{\times}256$ crop, horizontal flip (not vertical, as floor is at the bottom) and mild colour jitter ($\pm0.2$, hue $\pm0.02$), and evaluation pads the whole image to a multiple of 32 with ignored pixels.
 
-\textbf{Self-collected data.} I took 68 phone photos in downtown Toronto (35 in a shopping mall, 7 on
+\textbf{Self Dataset.} I took 68 phone photos in downtown Toronto (35 in a shopping mall, 7 on
 streets at night, 26 in daytime) and labelled them in LabelMe~\citep{wada2016labelme} with
 SAM~2~\citep{ravi2024sam2} under the same rules, marking crosswalks \emph{ignore} since ADE20K calls them road but pedestrians walk on them. Taken from a walker's viewpoint, they are 30\% floor against 8\%
 in ADE20K (Table~\ref{tab:data}).
@@ -186,10 +185,8 @@ in ADE20K (Table~\ref{tab:data}).
       \draw[dotted, thick] (d\l.south) -- (t\l.north);
     }
   \end{tikzpicture}
-  \caption{Boxes give channels and resolution for an $H{\times}W$ input. Blue boxes each halve the 
-  resolution, and green boxes double it. Dashed arrows are skip connections, restoring detail lost 
-  on the way down. Top right, each cell of layer4's output grid (one in orange) becomes a single 
-  512-channel feature. Bottom, the final prediction resampled to each decoder block's resolution, 
+  \caption{The U-Net. Boxes give channels and resolution for an $H{\times}W$ input. Blue boxes halve the resolution and green boxes double it. Dashed arrows are skip connections, restoring detail lost going down. Top right, each cell of layer4's output grid (one in orange) becomes a single 
+  512-channel feature. Bottom, the final prediction is resampled to each decoder block's resolution, 
   zoomed on the curb (not the blocks' own features).}
   \label{fig:unet}
 \end{figure}
@@ -270,7 +267,7 @@ are marked floor. It runs at about 100 fps end to end on 480p video, over three 
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.75\linewidth]{self_qualitative.pdf}
-  \caption{My photos at the 90th/50th/10th percentile of U-Net IoU and the worst, picked by rule to show typical and failure cases (two malls, two daytime streets). Rows show the label
+  \caption{Self Dataset photos at the 90th/50th/10th percentile of U-Net IoU and the worst, picked by rule to show typical and failure cases (two mall photos, two daytime streets). Rows show the label
   (green floor, red ignored), the baseline and the U-Net, with per-image IoU.}
   \label{fig:qualitative}
 \end{figure}
@@ -288,7 +285,7 @@ worst (50\% recall).
 % =====================================================================
 \section*{Evaluation on New Data}
 
-My 68 photos differ from ADE20K in city, camera, season and viewpoint, and were taken and labelled
+The 68 Self Dataset photos differ from ADE20K in city, camera, season and viewpoint, and were taken and labelled
 after training. No model, threshold or checkpoint choice was changed after seeing them. The U-Net scores 0.732 IoU on them, matching its test score, and beats the baseline on 58 of 68 photos
 (median per-image IoU 0.85, 95\% confidence interval of the mean 0.63--0.77). Mean per-image IoU is
 0.83 indoors (baseline 0.40), 0.75 on night streets (0.43) and 0.53 on day streets (0.36), and all 10 photos under 0.3 are outdoor streets, 9 of them by day.
@@ -307,7 +304,7 @@ maps the mask to the ground (horizon from line segments~\citep{vongioi2010lsd}, 
 % =====================================================================
 \section*{Discussion}
 
-\textbf{Good indoors.} The model performs well indoors (0.83 mean IoU on my mall photos), and its
+\textbf{Good indoors.} The model performs well indoors (0.83 mean IoU on Self Dataset mall photos), and its
 scores hold across a new city and camera. But daytime streets score only 0.53, where a walking aid
 is arguably needed most. It generalises across cameras and cities, but not yet across settings.
 
@@ -321,8 +318,8 @@ images get some false floor, mostly on road, so the output cannot be trusted alo
 
 \textbf{Good mask $\neq$ route.} Even at 0.73 IoU, per-frame masks flicker and have gaps
 where people walk, so an arrow drawn straight from them jumped too much to follow. Reasoning around
-the model, not a better model, helped to steady it. Planning on the ground in metres, smoothing over time and
-preferring straight ahead helped cut direction changes to under 0.4$^\circ$ per frame. The arrow still moves
+the model, not a better model, steadied it. Planning on the ground in metres, smoothing over time and
+preferring straight ahead cut direction changes to under 0.4$^\circ$ per frame. The arrow still moves
 with the camera, so a real app would pair the mask with the phone's motion sensors.
 
 \textbf{Learnings.} The hardest decisions were about data, not
@@ -340,8 +337,7 @@ of road pixels as floor, so it should support a cane or the user's sight and fla
 \textbf{Performance is uneven.} Accuracy ranges from 0.83 IoU indoors to 0.53 on daytime streets, and
 snow, rain, other countries and rural paths are untested so far.
 
-\textbf{Cameras record bystanders.} My photos are kept private, and the bystander in
-Figure~\ref{fig:qualitative} is blurred.
+\textbf{Cameras record bystanders.} Self Dataset photos stay private, and Figure~\ref{fig:qualitative}'s bystander is blurred.
 
 
 % =====================================================================
