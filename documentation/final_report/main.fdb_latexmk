@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex main"] 1796788132.6648 "main.aux" "main.bbl" "main" 1796788133.2276 0
+["bibtex main"] 1796788132.6648 "main.aux" "main.bbl" "main" 1796788313.92119 0
   "./references.bib" 1796359058.4731 6956 3e51d5cd64c402c880a78a5e7970c384 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/unsrtnat.bst" 1233624470 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
-  "main.aux" 1796788133.15013 7886 7b3aaa70930452e877511101ad30c025 "pdflatex"
+  "main.aux" 1796788313.84763 7886 7b3aaa70930452e877511101ad30c025 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796788132.67665 "/home/lshih/NavAR/documentation/final_report/main.tex" "main.pdf" "main" 1796788133.22777 0
+["pdflatex"] 1796788313.38266 "/home/lshih/NavAR/documentation/final_report/main.tex" "main.pdf" "main" 1796788313.92133 0
   "../aps360.sty" 1795242337.73798 12902 74be5be36ed40cfe175c49f0f0787e54 ""
   "../progress_report/figures/data_samples.pdf" 1795393907.67318 245310 8e4eca6bd1b3aa169e172b03c27fd832 ""
   "/etc/texmf/web2c/texmf.cnf" 1795242599.56048 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/lshih/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk" 1795242993.36016 20008 bb98ca50d145c432d3fe0a50b94481b3 ""
-  "/home/lshih/NavAR/documentation/final_report/main.tex" 1796788131.91814 21079 7a74c6067e18c2c7c085115eaf98a89b ""
+  "/home/lshih/NavAR/documentation/final_report/main.tex" 1796788301.05981 21079 6d3785e5c63a509e2b5008b6ff905396 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm" 1136768653 4524 6bce29db5bc272ba5f332261583fee9c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb8t.tfm" 1136768653 6880 f19b8995b61c334d78fc734065f6b4d4 ""
@@ -204,10 +204,10 @@
   "figures/overview_mask.jpg" 1796359058.4601 101185 caaf8605f456b4cab5fe3ac3571232bf ""
   "figures/overview_nav.jpg" 1796359058.4611 101716 e34de9766010ec9cab23447ac37e31aa ""
   "figures/self_qualitative.pdf" 1796359058.4641 1319834 cec483f6c39dce53fd69562d449a8767 ""
-  "main.aux" 1796788133.15013 7886 7b3aaa70930452e877511101ad30c025 "pdflatex"
+  "main.aux" 1796788313.84763 7886 7b3aaa70930452e877511101ad30c025 "pdflatex"
   "main.bbl" 1796788132.67313 7054 01e4bf9edb56aa66a14d32f44f10a72d "bibtex main"
-  "main.out" 1796788132.97013 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1796788131.91814 21079 7a74c6067e18c2c7c085115eaf98a89b ""
+  "main.out" 1796788313.67263 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1796788301.05981 21079 6d3785e5c63a509e2b5008b6ff905396 ""
   (generated)
   "main.aux"
   "main.log"

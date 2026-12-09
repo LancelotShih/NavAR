@@ -246,7 +246,7 @@ ${>}1\%$ floor, measures errors that could send a walker onto a road. Both model
     \midrule
     ADE20K test (2,000) & Colour baseline & 0.154 & 0.188 & 0.459 & 0.245 & 99.7\% \\
                         & \textbf{U-Net}  & \textbf{0.737} & \textbf{0.879} & \textbf{0.821} & \textbf{0.768} & \textbf{23.2\%} \\
-    Self Dataset (68)      & Colour baseline & 0.392 & 0.549 & 0.577 & 0.391 & -- \\
+    Self Dataset (68)      & Colour baseline & 0.391 & 0.549 & 0.577 & 0.391 & -- \\
                         & \textbf{U-Net}  & \textbf{0.732} & \textbf{0.877} & \textbf{0.816} & \textbf{0.706} & -- \\
     \bottomrule
   \end{tabular}
@@ -288,7 +288,7 @@ worst (50\% recall).
 The 68 Self Dataset photos differ from ADE20K in city, camera, season and viewpoint, and were taken and labelled
 after training. No model, threshold or checkpoint choice was changed after seeing them. The U-Net scores 0.732 IoU on them, matching its test score, and beats the baseline on 58 of 68 photos
 (median per-image IoU 0.85, 95\% confidence interval of the mean 0.63--0.77). Mean per-image IoU is
-0.83 indoors (baseline 0.40), 0.75 on night streets (0.43) and 0.53 on day streets (0.36), and all 10 photos under 0.3 are outdoor streets, 9 of them by day.
+0.83 indoors (baseline 0.39), 0.75 on night streets (0.43) and 0.53 on day streets (0.36), and all 10 photos under 0.3 are outdoor streets, 9 of them by day.
 
 I ran it on two 60\,s clips of a public New York walking video~\citep{nycwalk2026}, with timed directions in place of a maps service. A hand-coded planner
 maps the mask to the ground (horizon from line segments~\citep{vongioi2010lsd}, camera at 1.4\,m) and draws the most walkable heading near straight ahead (Figure~\ref{fig:nav}).
